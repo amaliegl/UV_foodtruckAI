@@ -1,19 +1,18 @@
 package dk.zealand;
 
-import java.util.List;
 import java.util.Scanner;
 
 public class Main {
 
-    private static final String[] DISHES = {
-            "Festivalburger",
-            "Sprøde fritter",
-            "Vegansk bowl"
-    };
-
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
+
+        Menu menu = new Menu(
+                new Dish("Festivalburger", 59),
+                new Dish("Sprøde fritter", 35),
+                new Dish("Vegansk bowl", 65)
+        );
 
         System.out.println("ByteBites – festivalens foodtruck");
 
@@ -22,7 +21,7 @@ public class Main {
             String choice = scanner.nextLine().trim();
 
             switch (choice) {
-                case "1" -> showDishes();
+                case "1" -> menu.showDishes();
                 case "2" -> System.out.println(
                         "Oprettelse af bestillinger er endnu ikke implementeret."
                 );
@@ -42,13 +41,5 @@ public class Main {
         System.out.println("2. Opret bestilling");
         System.out.println("0. Afslut");
         System.out.print("Vælg: ");
-    }
-
-    private static void showDishes() {
-        System.out.println("Retter:");
-
-        for (int i = 0; i < DISHES.length; i++) {
-            System.out.printf("%d. %s%n", i + 1, DISHES[i]);
-        }
     }
 }
